@@ -15,7 +15,9 @@ pnpm build      # 型チェックをして dist/ に出力
 pnpm preview
 ```
 
-公開先のURLは `astro.config.mjs` の `site` と `base` で決まります。
+## 公開
+
+`main` にpushすると、GitHub Actions（`.github/workflows/main.yml`）がビルドして [GitHub Pages](https://smellman.github.io/openstreetmap-sound-demo-series/) に公開します。公開先のURLは `astro.config.mjs` の `site` と `base` で決まります。
 
 ## 構成
 
