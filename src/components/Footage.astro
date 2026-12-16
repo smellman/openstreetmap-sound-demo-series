@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string
+  alt?: string
+}
+const { id, alt } = Astro.props
+const media = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/media/${id}`
+---
+
+<video
+  class="footage"
+  muted
+  loop
+  playsinline
+  preload="none"
+  width="1280"
+  height="736"
+  poster={`${media}.webp`}
+  aria-label={alt}
+  aria-hidden={alt ? undefined : 'true'}
+>
+  <source src={`${media}.webm`} type='video/webm; codecs="av01.0.05M.08"' />
+  <source src={`${media}.mp4`} type="video/mp4" />
+</video>

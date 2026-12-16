@@ -1,0 +1,73 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.25rem;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 400 1.0625rem/1.85 'M PLUS 1 Variable', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+ul {
+  margin: 0;
+}
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 78rem);
+  margin-inline: auto;
+}
+.footage {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+/* The header takes two rows here. */
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,132 @@
+---
+import Footage from './Footage.astro'
+import levels from '../data/levels.json'
+import type { Text } from '../i18n'
+
+interface Props {
+  t: Text
+}
+const { t } = Astro.props
+
+// The edges the native app's analyser uses: sixteen equal ratios from 30 Hz.
+const LOW = 30
+const HIGH = 22050
+const edge = (i: number) => LOW * (HIGH / LOW) ** (i / 16)
+const hz = (value: number) =>
+  value < 1000 ? `${Math.round(value)} Hz` : `${(value / 1000).toFixed(1)} kHz`
+
+// The height the app gives a band, in metres: a resting height plus the level.
+const metres = (band: number, level: number) => 10 + 4 * band + level
+const TOP = 320
+const still = levels[90]
+---
+
+<section id="how" class="how">
+  <div class="wrap">
+    <h2>{t.how.title}</h2>
+    <div class="text">
+      {t.how.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="stage" id="bands" data-levels={JSON.stringify(levels)}>
+      <Footage id="slint" alt={t.how.videoAlt} />
+      <figure>
+        <div
+          class="bars"
+          role="img"
+          aria-label={t.how.chartAlt}
+        >
+          {
+            still.map((level, i) => (
+              <i
+                title={`${hz(edge(i))} – ${hz(edge(i + 1))}`}
+                style={`--h:${metres(i, level) / TOP};--hue:${(190 + i * 22.5) % 360}`}
+              />
+            ))
+          }
+        </div>
+        <figcaption>
+          <span>{hz(LOW)}<br />{t.how.low}</span>
+          <span>{hz(edge(8))}</span>
+          <span>{hz(HIGH)}<br />{t.how.high}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    background: #000;
+    color: #fff;
+    padding-block: clamp(3rem, 6vw, 6rem);
+  }
+  .text {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+    margin-top: 1.5rem;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .stage > :global(.footage) {
+    height: 100%;
+    object-fit: cover;
+  }
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: clamp(2px, 0.4vw, 6px);
+    height: clamp(16rem, 30vw, 26rem);
+    border-bottom: 3px solid #fff;
+  }
+  .bars i {
+    background: hsl(var(--hue) 72% 55%);
+    transform: scaleY(var(--h));
+    transform-origin: bottom;
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  figcaption span:nth-child(2) {
+    text-align: center;
+  }
+  figcaption span:nth-child(3) {
+    text-align: right;
+  }
+  @media (max-width: 800px) {
+    .text,
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('#bands')!
+  const video = stage.querySelector('video')!
+  const bars = [...stage.querySelectorAll<HTMLElement>('.bars i')]
+  const levels: number[][] = JSON.parse(stage.dataset.levels!)
+
+  // One row of levels per video frame, both at 30 fps.
+  const draw = () => {
+    const row = levels[Math.min(levels.length - 1, Math.floor(video.currentTime * 30))]
+    bars.forEach((bar, i) => {
+      bar.style.setProperty('--h', String((10 + 4 * i + row[i]) / 320))
+    })
+    if (!video.paused) requestAnimationFrame(draw)
+  }
+  video.addEventListener('playing', draw)
+</script>

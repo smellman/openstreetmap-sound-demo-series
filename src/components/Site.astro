@@ -1,0 +1,369 @@
+---
+import Base from '../layouts/Base.astro'
+import Hero from './Hero.astro'
+import EditionSection from './Edition.astro'
+import Bands from './Bands.astro'
+import { cities, editions } from '../data/editions'
+import { pathOf, texts, type Lang } from '../i18n'
+
+interface Props {
+  lang: Lang
+}
+const { lang } = Astro.props
+const t = texts[lang]
+const other = lang === 'ja' ? 'en' : 'ja'
+---
+
+<Base lang={lang}>
+  <header>
+    <div class="wrap bar">
+      <a id="home" href={pathOf(lang)}>OSM Sound Demo</a>
+      <nav aria-label={t.nav.label}>
+        <a href="#maplibre">MapLibre</a>
+        <a href="#navara">Navara</a>
+        <a href="#slint">Slint</a>
+        <a href="#how">{t.nav.how}</a>
+        <a href="#compare">{t.nav.compare}</a>
+      </nav>
+      <button type="button" id="motion" data-pause={t.nav.pause} data-play={t.nav.play} hidden>
+        {t.nav.pause}
+      </button>
+      <a id="lang" href={pathOf(other)} hreflang={other} lang={other}>{texts[other].language}</a>
+    </div>
+  </header>
+
+  <main>
+    <Hero t={t} />
+
+    {
+      editions.map((edition) => (
+        <EditionSection edition={edition} t={t}>
+          {edition.id === 'slint' && (
+            <div class="extra">
+              <div>
+                <h3>{t.localMusic.title}</h3>
+                {t.localMusic.body.map((paragraph) => (
+                  <p set:html={paragraph} />
+                ))}
+              </div>
+              <div>
+                <h3>{t.build.title}</h3>
+                <pre><code>{`git clone https://github.com/smellman/osm-sound-demo-slint
+cd osm-sound-demo-slint
+cargo run --release`}</code></pre>
+                <p set:html={t.build.note} />
+              </div>
+            </div>
+          )}
+        </EditionSection>
+      ))
+    }
+
+    <Bands t={t} />
+
+    <section id="compare" class="wrap section">
+      <h2>{t.compare.title}</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label={t.compare.label}>
+        <table>
+          <thead>
+            <tr>
+              <td></td>
+              {editions.map((edition) => <th scope="col">{edition.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              t.compare.rows.map(([label, ...values]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  {values.map((value) => (
+                    <td>{value}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="play">
+      <div class="wrap pair">
+        <div>
+          <h2>{t.cities.title}</h2>
+          <p>{t.cities.body}</p>
+          <ul>
+            {
+              cities.map((city) => (
+                <li>
+                  <a href={`${editions[0].action}#16/${city.lat}/${city.lng}/0/70`}>
+                    {t.cities.names[city.id]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2>{t.vj.title}</h2>
+          {t.vj.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      {
+        t.credits.map((credit) => (
+          <div>
+            <h3>{credit.title}</h3>
+            <p set:html={credit.body} />
+          </div>
+        ))
+      }
+    </div>
+  </footer>
+</Base>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #000;
+    color: #fff;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 2.5vw, 2rem);
+    min-height: 3.25rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  /* The links scroll when they run out of room; the controls stay put. */
+  nav {
+    display: flex;
+    flex: 1;
+    gap: inherit;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bar a,
+  .bar button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+  .bar button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .bar button[hidden] {
+    display: none;
+  }
+  .bar :is(a, button):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .bar :is(a, button):focus-visible {
+    outline-offset: -3px;
+  }
+  #lang {
+    min-height: 2rem;
+    padding: 0 0.7rem;
+    border: 2px solid #fff;
+  }
+  #lang:hover {
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+  }
+  #home {
+    font-weight: 900;
+  }
+  /* Two rows: the name and controls, then the section links. */
+  @media (max-width: 860px) {
+    .bar {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: 0.25rem;
+      font-size: 0.875rem;
+    }
+    #home {
+      margin-right: auto;
+    }
+    nav {
+      order: 1;
+      flex-basis: 100%;
+      gap: 0.7rem;
+    }
+  }
+
+  .extra {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  }
+  .extra :is(p, pre) {
+    margin-top: 0.75rem;
+  }
+  pre {
+    margin-bottom: 0;
+    padding: 1.25rem 1.5rem;
+    background: #000;
+    color: #fff;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+  }
+  p :global(code) {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .section {
+    padding-block: clamp(3rem, 6vw, 6rem);
+  }
+  .scroll {
+    margin-top: 2rem;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    line-height: 1.6;
+  }
+  th,
+  td {
+    padding: 0.9rem 1.5rem 0.9rem 0;
+    border-bottom: 1px solid #000;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead :is(th, td) {
+    border-bottom-width: 4px;
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+  tbody th {
+    width: 22%;
+    font-weight: 700;
+  }
+
+  .play {
+    background: #6fe06a;
+    padding-block: clamp(3rem, 6vw, 6rem);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+  }
+  .pair p {
+    margin-top: 1.25rem;
+  }
+  .play ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .play li a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .play li a:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  footer {
+    background: #000;
+    color: #fff;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: 0.9375rem;
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+  }
+  footer p {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 800px) {
+    .extra,
+    .pair,
+    footer .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#motion')!
+  const videos = [...document.querySelectorAll('video')]
+  const visible = new Set<HTMLVideoElement>()
+  let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const update = () => {
+    button.textContent = (moving ? button.dataset.pause : button.dataset.play)!
+    for (const video of videos) {
+      if (moving && visible.has(video)) {
+        // Rejected when the browser refuses autoplay; the poster stays up.
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    }
+  }
+
+  // Only what is on screen plays, and nothing is fetched before it is needed.
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      const video = target as HTMLVideoElement
+      if (isIntersecting) visible.add(video)
+      else visible.delete(video)
+    }
+    update()
+  })
+  for (const video of videos) observer.observe(video)
+
+  button.hidden = false
+  button.addEventListener('click', () => {
+    moving = !moving
+    update()
+  })
+
+  // Switching language keeps the reader in the section they had open.
+  const lang = document.querySelector<HTMLAnchorElement>('#lang')!
+  lang.addEventListener('click', () => {
+    const passed = [...document.querySelectorAll<HTMLElement>('section[id]')].filter(
+      (section) => section.getBoundingClientRect().top < innerHeight / 2,
+    )
+    lang.hash = passed.at(-1)?.id ?? ''
+  })
+</script>

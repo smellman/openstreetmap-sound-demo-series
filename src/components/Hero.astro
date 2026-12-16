@@ -1,0 +1,191 @@
+---
+import Footage from './Footage.astro'
+import { editions } from '../data/editions'
+import type { Text } from '../i18n'
+
+interface Props {
+  t: Text
+}
+const { t } = Astro.props
+---
+
+<section class="hero">
+  <div class="intro wrap">
+    <h1>OpenStreetMap<br />Sound Demo</h1>
+    <p>{t.intro}</p>
+  </div>
+  <div class="split">
+    {
+      editions.map((edition) => (
+        <a class={`pane ${edition.id}`} href={`#${edition.id}`}>
+          <Footage id={edition.id} />
+          <span>{edition.name}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Registered so that the cuts between the panes can be transitioned. */
+  @property --a {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 33.3%;
+  }
+  @property --b {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 66.7%;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 30rem);
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(1.75rem, 4vw, 3.5rem);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  /* The three videos are stacked full width and cut by clip-path, so what is
+     seen through each pane stays put while the cuts move. */
+  .split {
+    --lean: 3.5%;
+    --gap: 3px;
+    position: relative;
+    height: clamp(24rem, 62svh, 46rem);
+    background: #000;
+    border-block: 6px solid #000;
+    overflow: hidden;
+    transition:
+      --a 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      --b 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pane {
+    position: absolute;
+    inset: 0;
+    color: #fff;
+  }
+  .pane :global(.footage) {
+    height: 100%;
+    object-fit: cover;
+  }
+  .maplibre {
+    clip-path: polygon(
+      0 0,
+      calc(var(--a) + var(--lean) - var(--gap)) 0,
+      calc(var(--a) - var(--lean) - var(--gap)) 100%,
+      0 100%
+    );
+  }
+  .navara {
+    clip-path: polygon(
+      calc(var(--a) + var(--lean) + var(--gap)) 0,
+      calc(var(--b) + var(--lean) - var(--gap)) 0,
+      calc(var(--b) - var(--lean) - var(--gap)) 100%,
+      calc(var(--a) - var(--lean) + var(--gap)) 100%
+    );
+  }
+  .slint {
+    clip-path: polygon(
+      calc(var(--b) + var(--lean) + var(--gap)) 0,
+      100% 0,
+      100% 100%,
+      calc(var(--b) - var(--lean) + var(--gap)) 100%
+    );
+  }
+  .pane span {
+    position: absolute;
+    bottom: 1.25rem;
+    padding: 0.45em 0.8em;
+    background: #000;
+    font-weight: 800;
+    font-size: clamp(1rem, 1.7vw, 1.5rem);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .maplibre span {
+    left: max(1rem, 3vw);
+  }
+  .navara span {
+    left: calc(var(--a) + 1rem);
+  }
+  .slint span {
+    left: calc(var(--b) + 1rem);
+  }
+  .pane:focus-visible span {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 701px) {
+    .split:has(.maplibre:is(:hover, :focus-visible)) {
+      --a: 56%;
+      --b: 78%;
+    }
+    .split:has(.navara:is(:hover, :focus-visible)) {
+      --a: 22%;
+      --b: 78%;
+    }
+    .split:has(.slint:is(:hover, :focus-visible)) {
+      --a: 22%;
+      --b: 44%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 700px) {
+    .split {
+      --lean: 2.5%;
+      height: 34rem;
+    }
+    .maplibre {
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(var(--a) - var(--lean) - var(--gap)),
+        0 calc(var(--a) + var(--lean) - var(--gap))
+      );
+    }
+    .navara {
+      clip-path: polygon(
+        0 calc(var(--a) + var(--lean) + var(--gap)),
+        100% calc(var(--a) - var(--lean) + var(--gap)),
+        100% calc(var(--b) - var(--lean) - var(--gap)),
+        0 calc(var(--b) + var(--lean) - var(--gap))
+      );
+    }
+    .slint {
+      clip-path: polygon(
+        0 calc(var(--b) + var(--lean) + var(--gap)),
+        100% calc(var(--b) - var(--lean) + var(--gap)),
+        100% 100%,
+        0 100%
+      );
+    }
+    .pane span {
+      left: 1rem;
+      bottom: auto;
+    }
+    .maplibre span {
+      top: 1rem;
+    }
+    .navara span {
+      top: calc(var(--a) + var(--lean) + 1rem);
+    }
+    .slint span {
+      top: calc(var(--b) + var(--lean) + 1rem);
+    }
+  }
+</style>

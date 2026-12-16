@@ -1,0 +1,108 @@
+---
+import Footage from './Footage.astro'
+import type { editions } from '../data/editions'
+import type { Text } from '../i18n'
+
+interface Props {
+  edition: (typeof editions)[number]
+  t: Text
+}
+const { edition, t } = Astro.props
+const text = t.editions[edition.id]
+---
+
+<section id={edition.id} class={`edition ${edition.id}`}>
+  <div class="wrap body">
+    <div class="lead">
+      <h2>{text.title}</h2>
+      <p>{text.lead}</p>
+      <div class="actions">
+        <a class="button primary" href={edition.action}>{text.action}</a>
+        <a class="button" href={edition.repo}>{t.github}</a>
+      </div>
+    </div>
+    <dl>
+      {
+        text.points.map((point) => (
+          <div>
+            <dt>{point.title}</dt>
+            <dd>{point.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <slot />
+  </div>
+  <Footage id={edition.id} alt={text.alt} />
+</section>
+
+<style>
+  /* Each section stands on a colour taken from its own map. */
+  .edition {
+    --ground: #fff;
+    --text: #000;
+    background: var(--ground);
+    color: var(--text);
+  }
+  .navara {
+    --ground: #1b1d27;
+    --text: #fff;
+  }
+  .slint {
+    --ground: #93dfec;
+  }
+  .edition > :global(.footage) {
+    height: clamp(16rem, 72svh, 50rem);
+    object-fit: cover;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+  }
+  .lead p {
+    margin-top: 1.25rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border: 3px solid var(--text);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .primary,
+  .button:hover {
+    background: var(--text);
+    color: var(--ground);
+  }
+  .primary:hover {
+    background: var(--ground);
+    color: var(--text);
+  }
+  dl {
+    display: grid;
+    gap: 1.75rem;
+  }
+  dt {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  dd {
+    margin: 0.3rem 0 0;
+  }
+  @media (max-width: 800px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
