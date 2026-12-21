@@ -33,8 +33,12 @@ export const ja: Text = {
           title: 'PMTilesを直接読み込み',
           body: 'OpenStreetMap Japanが配信する1つのplanet.pmtilesから、必要な部分だけを読み込みます。',
         },
+        {
+          title: 'カラフルモード',
+          body: 'パレットのボタンを押すと、16のレイヤーを1つずつ別の色で塗り分けます。ウェーブモードでは、24本の輪がそれぞれ別の色になります。',
+        },
       ],
-      alt: 'MapLibre GL JS版の画面。白黒の地図の上に、半透明の建物が色のついた光を受けて伸びている。',
+      alt: 'MapLibre GL JS版の画面。白黒の地図の上に、半透明の建物が色のついた光を受けて伸びている。途中でカラフルモードに切り替わり、建物が高さごとに赤、青、黄色、紫などに塗り分けられる。',
     },
     navara: {
       title: 'Navara 版',
@@ -126,7 +130,7 @@ export const ja: Text = {
   },
   cities: {
     title: '好きな街で鳴らす',
-    body: 'どの版にも、12の街へ飛ぶ「Fly To」があります。下のリンクは、MapLibre GL JS版をその街で開きます。曲を選んで再生してください。',
+    body: 'どの版にも、12の街へ飛ぶメニューがあります。下のリンクは、MapLibre GL JS版をその街で開きます。曲を選んで再生してください。',
     names: {
       tokyo: '東京',
       osaka: '大阪',

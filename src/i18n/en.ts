@@ -33,8 +33,12 @@ export const en: Text = {
           title: 'Reads PMTiles directly',
           body: 'The map loads only the parts it needs from a single planet.pmtiles file served by OpenStreetMap Japan.',
         },
+        {
+          title: 'Colourful mode',
+          body: 'The palette button paints each of the 16 layers in a colour of its own. In wave mode, each of the 24 rings gets its own colour.',
+        },
       ],
-      alt: 'The MapLibre GL JS edition: translucent buildings rise under coloured light on a black-and-white map.',
+      alt: 'The MapLibre GL JS edition: translucent buildings rise under coloured light on a black-and-white map. Partway through, colourful mode comes on and the buildings are painted by height in red, blue, yellow, purple and more.',
     },
     navara: {
       title: 'Navara',
@@ -126,7 +130,7 @@ export const en: Text = {
   },
   cities: {
     title: 'Pick a city',
-    body: 'Every edition has a Fly To menu with 12 places. These links open the MapLibre GL JS edition right there. Choose a release and press play.',
+    body: 'Every edition has a menu that takes you to 12 places. These links open the MapLibre GL JS edition right there. Choose a release and press play.',
     names: {
       tokyo: 'Tokyo',
       osaka: 'Osaka',
