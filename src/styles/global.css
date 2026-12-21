@@ -7,7 +7,8 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: 3.25rem;
+  /* Set from the header's real height by the page script; these are the fallbacks. */
+  scroll-padding-top: var(--header, 3.25rem);
 }
 body {
   margin: 0;
@@ -57,10 +58,10 @@ button:focus-visible {
   height: auto;
   background: #000;
 }
-/* The header takes two rows here. */
-@media (max-width: 860px) {
+/* The header takes two rows here, or more when the links wrap. */
+@media (max-width: 1120px) {
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--header, 6rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {

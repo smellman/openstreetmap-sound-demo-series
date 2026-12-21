@@ -4,7 +4,7 @@
 
 - [osm-sound-demo](https://github.com/smellman/osm-sound-demo)（MapLibre GL JS）
 - [osm-sound-demo-navara](https://github.com/smellman/osm-sound-demo-navara)（MapLibre Navara）
-- [osm-sound-demo-slint](https://github.com/smellman/osm-sound-demo-slint)（Rust + Slint）
+- [osm-sound-demo-slint](https://github.com/smellman/osm-sound-demo-slint)（mln-rs + Slint）
 
 ## 開発
 

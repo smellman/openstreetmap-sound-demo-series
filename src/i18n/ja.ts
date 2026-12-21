@@ -3,7 +3,7 @@ import type { Text } from '.'
 export const ja: Text = {
   language: '日本語',
   description:
-    '音楽に合わせて街の建物が伸び縮みする地図デモ。MapLibre GL JS、MapLibre Navara、Rust + Slintの3つの実装を紹介します。',
+    '音楽に合わせて街の建物が伸び縮みする地図デモ。MapLibre GL JS、MapLibre Navara、mln-rs + Slintの3つの実装を紹介します。',
   ogImage: 'og.jpg',
   nav: {
     label: 'ページ内',
@@ -69,7 +69,7 @@ export const ja: Text = {
       alt: 'MapLibre Navara版の画面。暗い地図の上に、影をつけた不透明な建物が、それぞれ違う色に光り、輪郭が光って浮かび上がる。道路には白と赤の小さな光が走っている。',
     },
     slint: {
-      title: 'Rust + Slint 版',
+      title: 'mln-rs + Slint 版',
       lead: 'ブラウザを使わないネイティブアプリです。地図はMapLibreのRust製レンダラーmln-rs、画面はSlint、音はrodioが担当します。全画面で開き、ゲームパッドで操縦できます。手元の音楽ファイルも鳴らせます。',
       action: 'ダウンロード',
       points: [
@@ -86,7 +86,7 @@ export const ja: Text = {
           body: 'macOS、Linux、Windows用のバイナリを配布しています。iOSとAndroidはソースからビルドできます。',
         },
       ],
-      alt: 'Rust + Slint版の画面。白黒の地図の上で、建物が高さごとに水色、青、紫、黄色などに塗り分けられている。',
+      alt: 'mln-rs + Slint版の画面。白黒の地図の上で、建物が高さごとに水色、青、紫、黄色などに塗り分けられている。',
     },
   },
   localMusic: {
@@ -104,9 +104,9 @@ export const ja: Text = {
     title: '音が建物の高さになるまで',
     body: [
       '再生中の音を16の音域に分け、音域ごとの強さを測ります。その値を、建物の表示上の高さに割り当てます。低い音は背の低い建物を、高い音は超高層ビルを動かします。',
-      '下のグラフは、映像と同じ曲をRust + Slint版の解析器に通した実際の値です。棒の色は、映像の建物の色と対応しています。',
+      '下のグラフは、映像と同じ曲をmln-rs + Slint版の解析器に通した実際の値です。棒の色は、映像の建物の色と対応しています。',
     ],
-    videoAlt: 'Rust + Slint版の映像。グラフと同じタイミングで建物が伸び縮みする。',
+    videoAlt: 'mln-rs + Slint版の映像。グラフと同じタイミングで建物が伸び縮みする。',
     chartAlt:
       '16の音域の強さを、建物の高さに換算して示す棒グラフ。左が低い音、右が高い音。',
     low: '低い建物',

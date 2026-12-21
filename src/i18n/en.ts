@@ -3,7 +3,7 @@ import type { Text } from '.'
 export const en: Text = {
   language: 'English',
   description:
-    'A map demo where city buildings rise and fall with the music, built three ways: MapLibre GL JS, MapLibre Navara, and Rust + Slint.',
+    'A map demo where city buildings rise and fall with the music, built three ways: MapLibre GL JS, MapLibre Navara, and mln-rs + Slint.',
   ogImage: 'og-en.jpg',
   nav: {
     label: 'On this page',
@@ -69,7 +69,7 @@ export const en: Text = {
       alt: 'The MapLibre Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up, while small white and red lights run along the roads.',
     },
     slint: {
-      title: 'Rust + Slint',
+      title: 'mln-rs + Slint',
       lead: 'A native app with no browser involved. mln-rs, MapLibre’s renderer in Rust, draws the map, Slint draws the interface, and rodio plays the sound. It opens full screen, you can fly it with a gamepad, and it can play your own music files.',
       action: 'Download',
       points: [
@@ -86,7 +86,7 @@ export const en: Text = {
           body: 'Binaries are available for macOS, Linux and Windows. For iOS and Android, build it from source.',
         },
       ],
-      alt: 'The Rust + Slint edition: buildings on a black-and-white map are coloured by height in cyan, blue, purple and yellow.',
+      alt: 'The mln-rs + Slint edition: buildings on a black-and-white map are coloured by height in cyan, blue, purple and yellow.',
     },
   },
   localMusic: {
@@ -104,9 +104,9 @@ export const en: Text = {
     title: 'How sound becomes height',
     body: [
       'The sound being played is split into 16 frequency bands, and the strength of each band sets how tall its buildings are drawn. Low notes move the low buildings; high notes move the skyscrapers.',
-      'The chart shows real values: the track in the footage, run through the Rust + Slint edition’s analyser. Each bar has the same colour as its buildings in the video.',
+      'The chart shows real values: the track in the footage, run through the mln-rs + Slint edition’s analyser. Each bar has the same colour as its buildings in the video.',
     ],
-    videoAlt: 'Footage of the Rust + Slint edition, with buildings moving in time with the chart.',
+    videoAlt: 'Footage of the mln-rs + Slint edition, with buildings moving in time with the chart.',
     chartAlt:
       'Bar chart of the strength of 16 frequency bands, shown as building heights. Low notes are on the left, high notes on the right.',
     low: 'Low buildings',

@@ -16,7 +16,7 @@ export const editions: { id: EditionId; name: string; repo: string; action: stri
   },
   {
     id: 'slint',
-    name: 'Rust + Slint',
+    name: 'mln-rs + Slint',
     repo: 'https://github.com/smellman/osm-sound-demo-slint',
     action: 'https://github.com/smellman/osm-sound-demo-slint/releases/latest',
   },

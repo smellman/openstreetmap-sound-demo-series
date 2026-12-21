@@ -19,9 +19,9 @@ const other = lang === 'ja' ? 'en' : 'ja'
     <div class="wrap bar">
       <a id="home" href={pathOf(lang)}>OSM Sound Demo</a>
       <nav aria-label={t.nav.label}>
-        <a href="#maplibre">MapLibre</a>
-        <a href="#navara"><span class="long">MapLibre&nbsp;</span>Navara</a>
-        <a href="#slint">Slint</a>
+        <a href="#maplibre">MapLibre GL JS</a>
+        <a href="#navara">MapLibre Navara</a>
+        <a href="#slint">mln-rs + Slint</a>
         <a href="#how">{t.nav.how}</a>
         <a href="#compare">{t.nav.compare}</a>
       </nav>
@@ -190,7 +190,7 @@ cargo run --release`}</code></pre>
     font-weight: 900;
   }
   /* Two rows: the name and controls, then the section links. */
-  @media (max-width: 860px) {
+  @media (max-width: 1120px) {
     .bar {
       flex-wrap: wrap;
       row-gap: 0;
@@ -200,18 +200,16 @@ cargo run --release`}</code></pre>
     #home {
       margin-right: auto;
     }
+    /* The links wrap onto another row when the full names do not fit. */
     nav {
       order: 1;
       flex-basis: 100%;
-      gap: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0 0.7rem;
+      overflow-x: visible;
     }
-  }
-  /* Too narrow for the full name; it is still read out. */
-  @media (max-width: 480px) {
-    nav .long {
-      position: absolute;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .bar nav a {
+      min-height: 2.25rem;
     }
   }
 
@@ -334,6 +332,12 @@ cargo run --release`}</code></pre>
 </style>
 
 <script>
+  // Links to a section land below the sticky header, however many rows it takes.
+  const header = document.querySelector('header')!
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header', `${header.offsetHeight}px`)
+  }).observe(header)
+
   const button = document.querySelector<HTMLButtonElement>('#motion')!
   const videos = [...document.querySelectorAll('video')]
   const visible = new Set<HTMLVideoElement>()
