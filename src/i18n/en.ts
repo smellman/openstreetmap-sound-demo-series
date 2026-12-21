@@ -47,11 +47,15 @@ export const en: Text = {
         },
         {
           title: 'Glows on the beat',
-          body: 'Bloom lights the buildings up with each beat, and ambient occlusion darkens the gaps between them.',
+          body: 'Each building glows on the beats of its own frequency band, in that band\'s colour: the low city lights up with the bass, the towers with the highs. Ambient occlusion darkens the gaps between them.',
         },
         {
-          title: 'Water that reacts to sound',
-          body: 'Rivers and bays use a dedicated water material. The louder the music, the rougher the waves.',
+          title: 'Outlines, streets and ground light up',
+          body: 'On the stronger beats, the outlines and roof lines of the buildings flash for a moment. The streets glow with the bass, and a hard bass hit sends a ring of light across the ground from the centre of the view.',
+        },
+        {
+          title: 'Water and trees that react to sound',
+          body: 'Rivers and bays use a dedicated water material, and trees stand in the woods, such as the Imperial Palace and the shrine and temple groves. The louder the music, the rougher the waves and the harder the trees sway.',
         },
       ],
       alt: 'The Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up.',
