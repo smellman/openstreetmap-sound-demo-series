@@ -58,11 +58,15 @@ export const en: Text = {
           body: 'On the stronger beats, the outlines and roof lines of the buildings flash for a moment. The streets glow with the bass, and a hard bass hit sends a ring of light across the ground from the centre of the view.',
         },
         {
+          title: 'Traffic on the roads',
+          body: 'White and red lights, like the head and tail lights of cars seen from above, run along the main roads, keeping to the left. They cruise between beats and surge forward on the bass.',
+        },
+        {
           title: 'Water and trees that react to sound',
           body: 'Rivers and bays use a dedicated water material, and trees stand in the woods, such as the Imperial Palace and the shrine and temple groves. The louder the music, the rougher the waves and the harder the trees sway.',
         },
       ],
-      alt: 'The Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up.',
+      alt: 'The Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up, while small white and red lights run along the roads.',
     },
     slint: {
       title: 'Rust + Slint',
