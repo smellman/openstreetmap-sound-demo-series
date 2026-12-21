@@ -20,7 +20,7 @@ const other = lang === 'ja' ? 'en' : 'ja'
       <a id="home" href={pathOf(lang)}>OSM Sound Demo</a>
       <nav aria-label={t.nav.label}>
         <a href="#maplibre">MapLibre</a>
-        <a href="#navara">Navara</a>
+        <a href="#navara"><span class="long">MapLibre&nbsp;</span>Navara</a>
         <a href="#slint">Slint</a>
         <a href="#how">{t.nav.how}</a>
         <a href="#compare">{t.nav.compare}</a>
@@ -206,6 +206,14 @@ cargo run --release`}</code></pre>
       gap: 0.7rem;
     }
   }
+  /* Too narrow for the full name; it is still read out. */
+  @media (max-width: 480px) {
+    nav .long {
+      position: absolute;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
 
   .extra {
     grid-column: 1 / -1;
@@ -259,6 +267,8 @@ cargo run --release`}</code></pre>
     border-bottom-width: 4px;
     font-size: 1.25rem;
     font-weight: 900;
+    /* The edition names stay whole; the table scrolls when it runs out of room. */
+    white-space: nowrap;
   }
   tbody th {
     width: 22%;

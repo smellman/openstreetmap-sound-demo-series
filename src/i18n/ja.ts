@@ -3,7 +3,7 @@ import type { Text } from '.'
 export const ja: Text = {
   language: '日本語',
   description:
-    '音楽に合わせて街の建物が伸び縮みする地図デモ。MapLibre GL JS、Navara、Rust + Slintの3つの実装を紹介します。',
+    '音楽に合わせて街の建物が伸び縮みする地図デモ。MapLibre GL JS、MapLibre Navara、Rust + Slintの3つの実装を紹介します。',
   ogImage: 'og.jpg',
   nav: {
     label: 'ページ内',
@@ -41,8 +41,8 @@ export const ja: Text = {
       alt: 'MapLibre GL JS版の画面。白黒の地図の上に、半透明の建物が色のついた光を受けて伸びている。途中でカラフルモードに切り替わり、建物が高さごとに赤、青、黄色、紫などに塗り分けられる。',
     },
     navara: {
-      title: 'Navara 版',
-      lead: 'Rust/WASMのGISコアとThree.jsを組み合わせた3D地図エンジン、Navaraへの移植です。夜の模型のような街が、陰影と光をまとって動きます。',
+      title: 'MapLibre Navara 版',
+      lead: 'Rust/WASMのGISコアとThree.jsを組み合わせた3D地図エンジン、MapLibre Navaraへの移植です。夜の模型のような街が、陰影と光をまとって動きます。',
       action: 'デモを開く',
       points: [
         {
@@ -66,7 +66,7 @@ export const ja: Text = {
           body: '川や湾には専用の水マテリアルを使い、皇居や社寺の森には木を立てています。音が大きいほど波が荒くなり、木も強く揺れます。',
         },
       ],
-      alt: 'Navara版の画面。暗い地図の上に、影をつけた不透明な建物が、それぞれ違う色に光り、輪郭が光って浮かび上がる。道路には白と赤の小さな光が走っている。',
+      alt: 'MapLibre Navara版の画面。暗い地図の上に、影をつけた不透明な建物が、それぞれ違う色に光り、輪郭が光って浮かび上がる。道路には白と赤の小さな光が走っている。',
     },
     slint: {
       title: 'Rust + Slint 版',
@@ -118,7 +118,7 @@ export const ja: Text = {
     rows: [
       ['動く場所', 'ブラウザ', 'ブラウザ', 'macOS / Linux / Windows / iOS / Android'],
       ['言語', 'TypeScript', 'TypeScript', 'Rust、Slint'],
-      ['地図の描画', 'MapLibre GL JS', 'Navara（Rust/WASM + Three.js）', 'mln-rs（wgpu）'],
+      ['地図の描画', 'MapLibre GL JS', 'MapLibre Navara（Rust/WASM + Three.js）', 'mln-rs（wgpu）'],
       ['地図の見た目', '白黒のトナースタイル', 'コードで組んだ暗い配色', '白黒のトナースタイル'],
       [
         '再生できる曲',

@@ -3,7 +3,7 @@ import type { Text } from '.'
 export const en: Text = {
   language: 'English',
   description:
-    'A map demo where city buildings rise and fall with the music, built three ways: MapLibre GL JS, Navara, and Rust + Slint.',
+    'A map demo where city buildings rise and fall with the music, built three ways: MapLibre GL JS, MapLibre Navara, and Rust + Slint.',
   ogImage: 'og-en.jpg',
   nav: {
     label: 'On this page',
@@ -41,8 +41,8 @@ export const en: Text = {
       alt: 'The MapLibre GL JS edition: translucent buildings rise under coloured light on a black-and-white map. Partway through, colourful mode comes on and the buildings are painted by height in red, blue, yellow, purple and more.',
     },
     navara: {
-      title: 'Navara',
-      lead: 'A port to Navara, a 3D map engine that pairs a Rust/WASM GIS core with Three.js. The city looks like a scale model at night, with real shading and glow.',
+      title: 'MapLibre Navara',
+      lead: 'A port to MapLibre Navara, a 3D map engine that pairs a Rust/WASM GIS core with Three.js. The city looks like a scale model at night, with real shading and glow.',
       action: 'Open the demo',
       points: [
         {
@@ -66,7 +66,7 @@ export const en: Text = {
           body: 'Rivers and bays use a dedicated water material, and trees stand in the woods, such as the Imperial Palace and the shrine and temple groves. The louder the music, the rougher the waves and the harder the trees sway.',
         },
       ],
-      alt: 'The Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up, while small white and red lights run along the roads.',
+      alt: 'The MapLibre Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up, while small white and red lights run along the roads.',
     },
     slint: {
       title: 'Rust + Slint',
@@ -118,7 +118,7 @@ export const en: Text = {
     rows: [
       ['Runs on', 'Browser', 'Browser', 'macOS / Linux / Windows / iOS / Android'],
       ['Language', 'TypeScript', 'TypeScript', 'Rust, Slint'],
-      ['Map renderer', 'MapLibre GL JS', 'Navara (Rust/WASM + Three.js)', 'mln-rs (wgpu)'],
+      ['Map renderer', 'MapLibre GL JS', 'MapLibre Navara (Rust/WASM + Three.js)', 'mln-rs (wgpu)'],
       ['Map style', 'Black-and-white toner', 'Dark palette set in code', 'Black-and-white toner'],
       [
         'Music',

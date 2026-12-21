@@ -10,7 +10,7 @@ export const editions: { id: EditionId; name: string; repo: string; action: stri
   },
   {
     id: 'navara',
-    name: 'Navara',
+    name: 'MapLibre Navara',
     repo: 'https://github.com/smellman/osm-sound-demo-navara',
     action: 'https://smellman.github.io/osm-sound-demo-navara/',
   },

@@ -3,7 +3,7 @@
 音楽に合わせて街の建物が伸び縮みする地図デモ、3つの実装を紹介するサイトです。[Astro](https://astro.build/) で作っています。
 
 - [osm-sound-demo](https://github.com/smellman/osm-sound-demo)（MapLibre GL JS）
-- [osm-sound-demo-navara](https://github.com/smellman/osm-sound-demo-navara)（Navara）
+- [osm-sound-demo-navara](https://github.com/smellman/osm-sound-demo-navara)（MapLibre Navara）
 - [osm-sound-demo-slint](https://github.com/smellman/osm-sound-demo-slint)（Rust + Slint）
 
 ## 開発
