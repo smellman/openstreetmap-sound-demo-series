@@ -54,7 +54,7 @@ export const en: Text = {
           body: 'Rivers and bays use a dedicated water material. The louder the music, the rougher the waves.',
         },
       ],
-      alt: 'The Navara edition: solid, shaded buildings stand on a dark map, tinted by red light.',
+      alt: 'The Navara edition: solid, shaded buildings on a dark map glow in different colours, their outlines lit up.',
     },
     slint: {
       title: 'Rust + Slint',
